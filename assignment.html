@@ -249,7 +249,7 @@
       syncTheme();
     });
     document.getElementById('copy-email').addEventListener('click', async () => {
-      const email = 'hrithiksarkar04@gmail.com';
+      const email = document.querySelector('a[href^="mailto:"]').getAttribute('href').slice(7);
       const status = document.getElementById('status');
       try {
         if (!navigator.clipboard) throw new Error('Clipboard unavailable');

@@ -80,7 +80,7 @@ button, summary { cursor: pointer; }
   border-radius: 24px;
   background: linear-gradient(115deg, var(--hero-a), var(--hero-b) 74%);
 }
-.eyebrow, .meta-label, .section-number, .project-label {
+.eyebrow, .section-number, .project-label {
   font-size: .74rem;
   font-weight: 700;
   letter-spacing: .07em;
@@ -91,10 +91,6 @@ button, summary { cursor: pointer; }
 h1, h2, h3, p { margin-top: 0; }
 h1 { margin: 0; font-size: clamp(3rem, 7vw, 6rem); line-height: 1; letter-spacing: -.075em; font-weight: 750; }
 .intro { max-width: 540px; margin: 18px 0 22px; color: var(--muted); font-size: clamp(1.05rem, 1.8vw, 1.3rem); line-height: 1.45; }
-.hero-meta { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: var(--surface); font-size: .94rem; }
-.hero-meta div { display: grid; gap: 2px; }
-.hero-meta div + div { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
-.meta-label { color: var(--muted); font-size: .7rem; }
 .actions, .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .button {
   display: inline-flex;
@@ -157,8 +153,6 @@ summary { color: var(--accent); font-size: .9rem; font-weight: 600; width: fit-c
   .theme-button { margin-left: auto; }
   html { scroll-padding-top: 115px; }
   .hero { grid-template-columns: 1fr; gap: 18px; padding: 26px; margin-top: 16px; }
-  .hero-meta { display: flex; gap: 16px; flex-wrap: wrap; }
-  .hero-meta div + div { border: 0; margin: 0; padding: 0; }
   #skills { grid-template-columns: 1fr; gap: 14px; }
   .section { padding: 30px 0; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -234,3 +228,7 @@ summary { color: var(--accent); font-size: .9rem; font-weight: 600; width: fit-c
 @media (prefers-reduced-motion: reduce) {
   .layer-top, .layer-left, .layer-right { transition: none; }
 }
+
+.project-card { display: flex; flex-direction: column; }
+.project-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
+.project-content > a { margin-top: auto; padding-top: 12px; }

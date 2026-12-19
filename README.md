@@ -1,42 +1,22 @@
-# Developer Profile and Portfolio
+# Developer profile and portfolio
 
-Two responsive versions built with HTML, CSS and JavaScript.
+Two responsive static pages for Hrithik Sarkar. GitHub Pages serves the files directly without a build step.
 
-- `assignment.html` is the self-contained AveFold profile card with three skills, a theme toggle and email copying.
-- `index.html` is the expanded portfolio with project cards, a timeline, a downloadable CV and section navigation.
+- `index.html` contains the portfolio, interactive stack diagram, selected projects, experience and CV download.
+- `assignment.html` is a self-contained profile card with three core skills, a theme switch and email copying.
+- `styles.css` and `portfolio.js` provide the portfolio presentation and interactions.
+- `assets/` contains the project screenshots and CV.
 
 ## Run locally
 
-Open `assignment.html` or `index.html` in a modern browser. No installation or build step is required.
+From this directory, run `python -m http.server 8000`. Open http://localhost:8000/ for the portfolio or http://localhost:8000/assignment.html for the card.
 
-For a local HTTP preview, run `python -m http.server 8000` in this folder and open `http://localhost:8000`.
+## Checks
 
-## Features
+Run `python check_site.py` to check local references, IDs, accessibility labels, image descriptions and JavaScript syntax. The JavaScript syntax check runs when Node.js is installed.
 
-- Responsive desktop and mobile layout
-- Light/dark toggle with a saved preference when browser storage is available
-- Next.js, React and Node.js highlighted as the core stack
-- Additional skills grouped by development area
-- Subtle scroll reveals and badge hover effects with reduced-motion support
-- Sticky section navigation with active-section highlighting
-- Expandable skill categories and project details
-- Three project cards with live homepage screenshots and links
-- Experience and education timeline
-- Downloadable CV
-- Email link and copy-email button
-- Keyboard-accessible controls and reduced-motion support
+For a browser check, switch themes, select each stack layer, copy the email, expand project details and download the CV. Resize the page to a narrow viewport and use the keyboard to navigate the controls.
 
-## Manual checks
+## Publish
 
-1. Toggle the theme and refresh the page.
-2. Follow the project links and check the project images.
-3. Copy the email and paste it into a text field to verify the value.
-4. Resize the browser to a narrow mobile width and check for horizontal overflow.
-5. Navigate the controls using Tab and activate them using the keyboard.
-6. Download the CV and confirm the PDF opens.
-7. Open `assignment.html` and verify its three skills, theme toggle and copy button.
-8. Use the portfolio navigation and expand the skill categories and project details.
-
-## Assets
-
-The project images are homepage captures of the linked live websites. The CV PDF and images are stored in `assets/`.
+Commit changes to the repository's `main` branch. GitHub Pages publishes from the branch root. Check the Pages deployment in the Actions tab after each update.
