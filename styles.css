@@ -359,3 +359,8 @@ details.expanded summary::after { transform: rotate(225deg); }
   .project-card { flex-basis: 92%; }
   .project-grid::after { flex-basis: 6%; }
 }
+
+/* Keep horizontal motion inside its container without a page scrollbar. */
+html, body { overflow-x: clip; }
+.project-grid { scrollbar-width: none; }
+.project-grid::-webkit-scrollbar { display: none; }
