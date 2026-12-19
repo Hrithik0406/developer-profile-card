@@ -6,7 +6,7 @@
   <meta name="description" content="Hrithik Sarkar, full stack developer. Selected work, experience and technical skills.">
   <title>Hrithik Sarkar — Full Stack Developer</title>
   <script>try { const t = localStorage.getItem('profile-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (_) {}</script>
-  <link rel="stylesheet" href="styles.css?v=20261219-2">
+  <link rel="stylesheet" href="styles.css?v=20261219-3">
 </head>
 <body class="portfolio">
   <a class="skip" href="#overview">Skip to content</a>
@@ -25,19 +25,28 @@
     <main>
       <section class="hero" id="overview" aria-labelledby="profile-name">
         <div class="hero-main">
-          <p class="eyebrow">Full Stack Developer</p>
+          <p class="eyebrow"><span class="hero-dot" aria-hidden="true"></span>Full Stack Developer</p>
           <h1 id="profile-name">Hrithik Sarkar</h1>
           <p class="intro">I build responsive web products, from frontend interfaces to backend APIs.</p>
           <div class="actions">
             <a class="button primary" href="mailto:hrithiksarkar04@gmail.com">Email me <span aria-hidden="true">↗</span></a>
             <button class="button" id="copy-email" type="button">Copy email</button>
           </div>
+          <p class="hero-location">Bengaluru, India</p>
           <p class="status" id="copy-status" role="status" aria-live="polite"></p>
         </div>
-        <aside class="hero-meta" aria-label="Profile details">
-          <div><span class="meta-label">Based in</span><span>Bengaluru, India</span></div>
-          <div><span class="meta-label">Core stack</span><span>Next.js · React · Node.js</span></div>
-        </aside>
+        <div class="stack-visual">
+          <div class="stack-heading"><span>Application stack</span><span id="stack-count">01 / 03</span></div>
+          <svg class="stack-diagram" viewBox="0 0 440 270" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <g class="stack-layer" data-layer="2"><polygon class="layer-left" points="50,168 220,240 220,252 50,180"/><polygon class="layer-right" points="220,240 390,168 390,180 220,252"/><polygon class="layer-top" points="220,96 390,168 220,240 50,168"/><g class="layer-grid"><line x1="254.0" y1="110.4" x2="84.0" y2="182.4"/><line x1="186.0" y1="110.4" x2="356.0" y2="182.4"/><line x1="288.0" y1="124.8" x2="118.0" y2="196.8"/><line x1="152.0" y1="124.8" x2="322.0" y2="196.8"/><line x1="322.0" y1="139.2" x2="152.0" y2="211.2"/><line x1="118.0" y1="139.2" x2="288.0" y2="211.2"/><line x1="356.0" y1="153.6" x2="186.0" y2="225.6"/><line x1="84.0" y1="153.6" x2="254.0" y2="225.6"/></g></g><g class="stack-layer" data-layer="1"><polygon class="layer-left" points="50,125 220,197 220,209 50,137"/><polygon class="layer-right" points="220,197 390,125 390,137 220,209"/><polygon class="layer-top" points="220,53 390,125 220,197 50,125"/><g class="layer-grid"><line x1="254.0" y1="67.4" x2="84.0" y2="139.4"/><line x1="186.0" y1="67.4" x2="356.0" y2="139.4"/><line x1="288.0" y1="81.8" x2="118.0" y2="153.8"/><line x1="152.0" y1="81.8" x2="322.0" y2="153.8"/><line x1="322.0" y1="96.2" x2="152.0" y2="168.2"/><line x1="118.0" y1="96.2" x2="288.0" y2="168.2"/><line x1="356.0" y1="110.6" x2="186.0" y2="182.6"/><line x1="84.0" y1="110.6" x2="254.0" y2="182.6"/></g></g><g class="stack-layer" data-layer="0"><polygon class="layer-left" points="50,82 220,154 220,166 50,94"/><polygon class="layer-right" points="220,154 390,82 390,94 220,166"/><polygon class="layer-top" points="220,10 390,82 220,154 50,82"/><g class="layer-grid"><line x1="254.0" y1="24.4" x2="84.0" y2="96.4"/><line x1="186.0" y1="24.4" x2="356.0" y2="96.4"/><line x1="288.0" y1="38.8" x2="118.0" y2="110.8"/><line x1="152.0" y1="38.8" x2="322.0" y2="110.8"/><line x1="322.0" y1="53.2" x2="152.0" y2="125.2"/><line x1="118.0" y1="53.2" x2="288.0" y2="125.2"/><line x1="356.0" y1="67.6" x2="186.0" y2="139.6"/><line x1="84.0" y1="67.6" x2="254.0" y2="139.6"/></g></g>
+          </svg>
+          <div class="stack-tabs" role="group" aria-label="Explore the application stack">
+            <button type="button" data-stack="0" aria-pressed="true">Next.js</button>
+            <button type="button" data-stack="1" aria-pressed="false">React</button>
+            <button type="button" data-stack="2" aria-pressed="false">Node.js</button>
+          </div>
+          <p class="stack-description" id="stack-description" aria-live="polite">Next.js powers routing, rendering and full-stack application features.</p>
+        </div>
       </section>
       <section class="section" id="skills" aria-labelledby="skills-title">
         <div class="section-heading"><span class="section-number">01</span><h2 id="skills-title">Technical skills</h2></div>
@@ -158,6 +167,21 @@
       toggle.setAttribute('aria-pressed', String(dark));
     }
     updateThemeControl();
+    const stackButtons = [...document.querySelectorAll('[data-stack]')];
+    const stackLayers = [...document.querySelectorAll('[data-layer]')];
+    const stackDescriptions = [
+      'Next.js powers routing, rendering and full-stack application features.',
+      'React provides reusable components and interactive interfaces.',
+      'Node.js runs backend services and handles API requests.'
+    ];
+    function selectStack(index) {
+      stackButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      stackLayers.forEach(layer => layer.classList.toggle('is-active', Number(layer.dataset.layer) === index));
+      document.getElementById('stack-count').textContent = '0' + (index + 1) + ' / 03';
+      document.getElementById('stack-description').textContent = stackDescriptions[index];
+    }
+    stackButtons.forEach((button, index) => button.addEventListener('click', () => selectStack(index)));
+    selectStack(0);
     const navLinks = [...document.querySelectorAll('.nav a')];
     const navSections = navLinks.map(link => document.querySelector(link.getAttribute('href')));
     let navFrame = 0;

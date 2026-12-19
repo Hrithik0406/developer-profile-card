@@ -175,3 +175,62 @@ summary { color: var(--accent); font-size: .9rem; font-weight: 600; width: fit-c
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.portfolio .hero {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(25px, 4vw, 52px);
+}
+.hero-main { min-width: 0; }
+.hero-main h1 { font-size: clamp(3rem, 5.8vw, 5.8rem); }
+.hero-main .eyebrow { display: flex; align-items: center; gap: 9px; }
+.hero-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--tint); }
+.hero-location { margin: 16px 0 0; color: var(--muted); font-size: .88rem; }
+.stack-visual {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 18px;
+  background: var(--surface);
+  box-shadow: 0 8px 25px rgb(31 52 103 / 5%);
+}
+.stack-heading { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+#stack-count { font-variant-numeric: tabular-nums; color: var(--accent); }
+.stack-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 9px 0;
+  border-radius: 10px;
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.stack-layer { --top: #dce6fc; --left: #aabce5; --right: #c1d0ef; --grid: #aabce5; }
+.stack-layer.is-active { --top: #6489ef; --left: #244bb8; --right: #3c64d5; --grid: #a8bfff; }
+.layer-top { fill: var(--top); }
+.layer-left { fill: var(--left); }
+.layer-right { fill: var(--right); }
+.layer-grid { stroke: var(--grid); stroke-width: 1; fill: none; }
+.stack-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.stack-tabs button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 4px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: .84rem;
+  font-weight: 650;
+}
+.stack-tabs button[aria-pressed="true"] { background: var(--tint); color: var(--accent); border-color: var(--accent); }
+.stack-description { min-height: 3em; margin: 10px 0 0; color: var(--muted); font-size: .83rem; line-height: 1.45; }
+@media (max-width: 820px) {
+  .portfolio .hero { grid-template-columns: 1fr; gap: 22px; }
+  .stack-visual { max-width: 510px; width: 100%; }
+  .hero-main h1 { font-size: clamp(2.7rem, 9vw, 4.8rem); }
+}
+
+.layer-top, .layer-left, .layer-right { transition: fill .25s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .layer-top, .layer-left, .layer-right { transition: none; }
+}
