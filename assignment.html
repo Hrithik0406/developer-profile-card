@@ -3,43 +3,244 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hrithik Sarkar, full stack developer.">
+  <meta name="description" content="Hrithik Sarkar, full stack developer profile.">
   <title>Hrithik Sarkar — Developer Profile</title>
-  <script>try { const t = localStorage.getItem('assignment-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (_) {}</script>
-  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      const saved = localStorage.getItem('assignment-theme');
+      if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+    } catch (_) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #edf1f2;
+      --card: #ffffff;
+      --ink: #182a31;
+      --muted: #52656e;
+      --line: #dbe3e5;
+      --accent: #086d68;
+      --tint: #e8f4f1;
+      --button: #086d68;
+      --button-ink: #fff;
+      --avatar: #203c46;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #142126;
+      --card: #1e3037;
+      --ink: #eef5f4;
+      --muted: #b4c7ca;
+      --line: #374b52;
+      --accent: #8cdbce;
+      --tint: #25453f;
+      --button: #8cdbce;
+      --button-ink: #122c28;
+      --avatar: #31545e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background: var(--page);
+      color: var(--ink);
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .profile {
+      width: min(100%, 700px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: 0 12px 35px rgb(20 42 48 / 7%);
+    }
+    .profile-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .label {
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 650;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      padding: 4px 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 600;
+    }
+    .switch-track {
+      width: 34px;
+      height: 20px;
+      padding: 3px;
+      border-radius: 20px;
+      background: var(--line);
+      display: flex;
+      align-items: center;
+    }
+    .switch-track::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: transform .18s ease;
+    }
+    .theme-toggle[aria-checked="true"] .switch-track { background: var(--accent); }
+    .theme-toggle[aria-checked="true"] .switch-track::after { background: var(--card); transform: translateX(14px); }
+    .profile-body { padding: 28px; }
+    .identity { display: flex; align-items: center; gap: 18px; }
+    .avatar {
+      width: 70px;
+      height: 70px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--avatar);
+      color: #fff;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -.07em;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.12; letter-spacing: -.055em; font-weight: 700; }
+    .role { margin-top: 3px; color: var(--accent); font-weight: 650; }
+    .location { margin-top: 4px; color: var(--muted); font-size: .88rem; }
+    .bio { margin: 22px 0; color: var(--muted); }
+    .skills-section { border-top: 1px solid var(--line); padding-top: 19px; }
+    h2 { font-size: 1rem; letter-spacing: -.02em; font-weight: 700; }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      margin: 11px 0 0;
+      list-style: none;
+    }
+    .skills li {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--tint);
+      color: var(--accent);
+      padding: 6px 13px;
+      font-size: .9rem;
+      font-weight: 650;
+    }
+    .work {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 22px 0;
+      padding: 17px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .work h2 { margin-bottom: 5px; }
+    .work p { color: var(--muted); font-size: .88rem; }
+    .work a { color: var(--accent); font-weight: 650; text-underline-offset: 3px; }
+    .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .email { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .button.primary { background: var(--button); border-color: var(--button); color: var(--button-ink); }
+    .button:hover { filter: brightness(.94); }
+    .status { margin-top: 8px; color: var(--muted); font-size: .85rem; }
+    .status:empty { display: none; }
+    @media (max-width: 480px) {
+      body { padding: 16px; }
+      .profile-bar { padding: 12px 17px; }
+      .profile-body { padding: 20px 17px; }
+      .identity { gap: 12px; }
+      .avatar { width: 52px; height: 52px; border-radius: 12px; font-size: 1.2rem; }
+      h1 { font-size: clamp(1.65rem, 7vw, 2.1rem); }
+      .work { grid-template-columns: 1fr; gap: 12px; }
+      .contact { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .switch-track::after { transition: none; }
+    }
+  </style>
 </head>
-<body class="assignment">
+<body>
   <main class="profile" aria-labelledby="name">
-    <header class="profile-header">
-      <span class="edition">Developer profile</span>
-      <button class="theme-button" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    <header class="profile-bar">
+      <span class="label">Developer profile</span>
+      <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false">
+        Dark mode <span class="switch-track" aria-hidden="true"></span>
+      </button>
     </header>
     <div class="profile-body">
-      <p class="eyebrow">Bengaluru, India</p>
-      <h1 id="name">Hrithik Sarkar</h1>
-      <p class="role">Full Stack Developer</p>
-      <p class="intro">I build responsive web applications with Next.js, React and Node.js.</p>
-      <section class="profile-skills" aria-labelledby="skills-heading">
+      <div class="identity">
+        <div class="avatar" aria-hidden="true">HS</div>
+        <div>
+          <h1 id="name">Hrithik Sarkar</h1>
+          <p class="role">Full Stack Developer</p>
+          <p class="location">Bengaluru, India</p>
+        </div>
+      </div>
+      <p class="bio">I build responsive web applications, from React interfaces to Node.js APIs. My work includes client websites with scheduling, checkout and enquiry flows.</p>
+      <section class="skills-section" aria-labelledby="skills-heading">
         <h2 id="skills-heading">Technical skills</h2>
-        <ul class="skills featured-skills"><li>Next.js</li><li>React</li><li>Node.js</li></ul>
+        <ul class="skills"><li>Next.js</li><li>React</li><li>Node.js</li></ul>
       </section>
-      <div class="actions">
-        <a class="button primary" href="mailto:hrithiksarkar04@gmail.com">Email me <span aria-hidden="true">↗</span></a>
-        <button class="button" type="button" id="copy-email">Copy email</button>
+      <div class="work">
+        <section aria-labelledby="experience-heading">
+          <h2 id="experience-heading">Experience</h2>
+          <p>Full-Stack Software Engineer</p>
+          <p>WebMetric Agency · 2026–Present</p>
+        </section>
+        <section aria-labelledby="project-heading">
+          <h2 id="project-heading">Selected project</h2>
+          <p><a href="https://www.sayorashealing.com/">Sayora’s Healing ↗</a></p>
+          <p>Wellness website with scheduling and checkout.</p>
+        </section>
+      </div>
+      <div class="contact">
+        <a class="email" href="mailto:hrithiksarkar04@gmail.com">hrithiksarkar04@gmail.com</a>
+        <div class="actions">
+          <a class="button primary" href="mailto:hrithiksarkar04@gmail.com">Email me</a>
+          <button class="button" type="button" id="copy-email">Copy email</button>
+        </div>
       </div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
-      <details>
-        <summary>About my work</summary>
-        <p>I work across frontend interfaces, backend APIs and data-driven web products.</p>
-      </details>
     </div>
   </main>
   <script>
     const root = document.documentElement;
     const toggle = document.getElementById('theme-toggle');
     function syncTheme() {
-      const dark = root.dataset.theme === 'dark';
-      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.setAttribute('aria-checked', String(root.dataset.theme === 'dark'));
     }
     syncTheme();
     toggle.addEventListener('click', () => {
