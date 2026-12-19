@@ -12,7 +12,9 @@ For a local HTTP preview, run `python -m http.server 8000` in this folder and op
 
 - Responsive desktop and mobile layout
 - Light/dark toggle with a saved preference when browser storage is available
-- Three technical skills
+- Next.js, React and Node.js highlighted as the core stack
+- Additional skills grouped by development area
+- Subtle scroll reveals and badge hover effects with reduced-motion support
 - Expandable selected-work descriptions
 - Email link and copy-email button
 - Keyboard-accessible controls and reduced-motion support
