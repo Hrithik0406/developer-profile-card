@@ -6,7 +6,10 @@
   <meta name="description" content="Hrithik Sarkar, full stack developer. Selected work, experience and technical skills.">
   <title>Hrithik Sarkar — Full Stack Developer</title>
   <script>try { const t = localStorage.getItem('profile-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (_) {}</script>
-  <link rel="stylesheet" href="styles.css?v=20261219-4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body class="portfolio">
   <a class="skip" href="#overview">Skip to content</a>
@@ -19,8 +22,10 @@
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
         <a href="#resume">CV</a>
+        <span class="nav-indicator" aria-hidden="true"></span>
       </nav>
-      <button class="theme-button" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+      <button class="theme-button" id="theme-toggle" type="button" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Dark mode</span></button>
+      <div class="scroll-progress" aria-hidden="true"></div>
     </header>
     <main>
       <section class="hero" id="overview" aria-labelledby="profile-name">
@@ -29,8 +34,8 @@
           <h1 id="profile-name">Hrithik Sarkar</h1>
           <p class="intro">I build responsive web products, from frontend interfaces to backend APIs.</p>
           <div class="actions">
-            <a class="button primary" href="mailto:hrithiksarkar04@gmail.com">Email me <span aria-hidden="true">↗</span></a>
-            <button class="button" id="copy-email" type="button">Copy email</button>
+            <a class="button primary" href="mailto:hrithiksarkar04@gmail.com">Email me <span class="icon-slot" data-icon="external" aria-hidden="true"></span></a>
+            <button class="button" id="copy-email" type="button"><span class="copy-icon" aria-hidden="true"></span>Copy email</button>
           </div>
           <p class="hero-location">Bengaluru, India</p>
           <p class="status" id="copy-status" role="status" aria-live="polite"></p>
@@ -83,6 +88,7 @@
             <line x1="84.0" y1="67.6" x2="254.0" y2="139.6"/>
             </g>
             </g>
+            <g class="data-flow"><path d="M100 108 L100 150 M340 108 L340 150 M220 168 L220 211"/></g>
           </svg>
           <div class="stack-tabs" role="group" aria-label="Explore the application stack">
             <button type="button" data-stack="0" aria-pressed="true">Next.js</button>
@@ -92,10 +98,12 @@
           <p class="stack-description" id="stack-description" aria-live="polite">Next.js powers routing, rendering and full-stack application features.</p>
         </div>
       </section>
+      <div class="kinetic-strip" aria-hidden="true"><span>Frontend · Backend · Web products · Frontend · Backend · Web products ·</span></div>
       <section class="section" id="skills" aria-labelledby="skills-title">
         <div class="section-heading"><span class="section-number">01</span><h2 id="skills-title">Technical skills</h2></div>
         <div class="section-body">
           <ul class="skills featured-skills"><li>Next.js</li><li>React</li><li>Node.js</li></ul>
+          <div class="skill-marquee" aria-label="Additional technical skills"></div>
           <details class="skills-more">
             <summary>Explore all skills</summary>
           <div class="skill-groups">
@@ -128,7 +136,8 @@
           <span class="section-number">02</span>
           <h2 id="work-title">Selected projects</h2>
           
-          <div class="project-grid">
+          <div class="carousel-controls"><button type="button" data-step="-1" aria-label="Previous project">‹</button><button type="button" data-step="1" aria-label="Next project">›</button><progress class="carousel-progress" value="1" max="3" aria-label="Project position"></progress></div>
+          <div class="project-grid" tabindex="0" aria-label="Selected project showcase">
             <article class="project-card">
               <img src="assets/sayora.jpg" alt="Homepage of Sayora’s Healing" loading="lazy" width="1265" height="712">
               <div class="project-content">
@@ -137,7 +146,7 @@
                 <p>A wellness platform with service discovery, scheduling and checkout.</p>
                 <ul class="skills"><li>Next.js</li><li>TypeScript</li><li>Razorpay</li></ul>
                 <details><summary>Project details</summary><p>Includes Cal.com scheduling, a checkout flow and automated refund handling.</p></details>
-                <a href="https://www.sayorashealing.com/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+                <a href="https://www.sayorashealing.com/" target="_blank" rel="noopener noreferrer">Visit live site <span class="icon-slot" data-icon="external" aria-hidden="true"></span></a>
               </div>
             </article>
             <article class="project-card">
@@ -148,7 +157,7 @@
                 <p>A responsive wellness website with service pages and session enquiries.</p>
                 <ul class="skills"><li>Next.js</li><li>React</li><li>TypeScript</li></ul>
                 <details><summary>Project details</summary><p>Built with responsive layouts and dynamic routing for the platform’s service content.</p></details>
-                <a href="https://www.thesouljourney.in/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+                <a href="https://www.thesouljourney.in/" target="_blank" rel="noopener noreferrer">Visit live site <span class="icon-slot" data-icon="external" aria-hidden="true"></span></a>
               </div>
             </article>
             <article class="project-card">
@@ -159,7 +168,7 @@
                 <p>A mobile-first preschool portal with program information and admissions enquiries.</p>
                 <ul class="skills"><li>Next.js</li><li>React</li><li>Tailwind CSS</li></ul>
                 <details><summary>Project details</summary><p>Includes admissions forms, program pages and enquiry workflows.</p></details>
-                <a href="https://toddlers-town.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+                <a href="https://toddlers-town.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live site <span class="icon-slot" data-icon="external" aria-hidden="true"></span></a>
               </div>
             </article>
           </div>
@@ -189,20 +198,20 @@
         <section class="section" id="resume" aria-labelledby="resume-title">
           <div class="resume-panel">
             <div><span class="section-number">04</span><h2 id="resume-title">Curriculum vitae</h2><p>Download my latest CV as a PDF.</p></div>
-            <a class="button primary" href="assets/hrithik-sarkar-cv.pdf" download="Hrithik-Sarkar-CV.pdf">Download CV ↓</a>
+            <a class="button primary" href="assets/hrithik-sarkar-cv.pdf" download="Hrithik-Sarkar-CV.pdf">Download CV <span class="icon-slot" data-icon="download"></span></a>
           </div>
         </section>
 
       <footer class="site-footer">
         <span>Hrithik Sarkar</span>
         <div class="footer-links">
-          <a href="https://github.com/Hrithik0406">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/hrithik-sarkar0403/">LinkedIn ↗</a>
-          <a href="https://hrithik-sarkar.vercel.app">Portfolio ↗</a>
+          <a href="https://github.com/Hrithik0406">GitHub <span class="icon-slot" data-icon="external" aria-hidden="true"></span></a>
+          <a href="https://www.linkedin.com/in/hrithik-sarkar0403/">LinkedIn <span class="icon-slot" data-icon="external" aria-hidden="true"></span></a>
+          <a href="https://hrithik-sarkar.vercel.app">Portfolio <span class="icon-slot" data-icon="external" aria-hidden="true"></span></a>
         </div>
       </footer>
     </main>
   </div>
-  <script src="portfolio.js?v=1" defer></script>
+  <script src="portfolio.js?v=2" defer></script>
 </body>
 </html>
