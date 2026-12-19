@@ -1,10 +1,13 @@
-# Personal Profile Card
+# Developer Profile and Portfolio
 
-A responsive, light-first developer portfolio built with HTML, CSS and JavaScript. It includes a persistent theme toggle, project cards, an experience timeline and a downloadable CV.
+Two responsive versions built with HTML, CSS and JavaScript.
+
+- `assignment.html` is the self-contained AveFold profile card with three skills, a theme toggle and email copying.
+- `index.html` is the expanded portfolio with project cards, a timeline, a downloadable CV and section navigation.
 
 ## Run locally
 
-Open `index.html` in a modern browser. No installation or build step is required.
+Open `assignment.html` or `index.html` in a modern browser. No installation or build step is required.
 
 For a local HTTP preview, run `python -m http.server 8000` in this folder and open `http://localhost:8000`.
 
@@ -15,6 +18,8 @@ For a local HTTP preview, run `python -m http.server 8000` in this folder and op
 - Next.js, React and Node.js highlighted as the core stack
 - Additional skills grouped by development area
 - Subtle scroll reveals and badge hover effects with reduced-motion support
+- Sticky section navigation with active-section highlighting
+- Expandable skill categories and project details
 - Three project cards with live homepage screenshots and links
 - Experience and education timeline
 - Downloadable CV
@@ -29,6 +34,8 @@ For a local HTTP preview, run `python -m http.server 8000` in this folder and op
 4. Resize the browser to a narrow mobile width and check for horizontal overflow.
 5. Navigate the controls using Tab and activate them using the keyboard.
 6. Download the CV and confirm the PDF opens.
+7. Open `assignment.html` and verify its three skills, theme toggle and copy button.
+8. Use the portfolio navigation and expand the skill categories and project details.
 
 ## Assets
 

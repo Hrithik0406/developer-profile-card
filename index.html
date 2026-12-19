@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Hrithik Sarkar's full-stack developer profile and selected work.">
-  <title>Hrithik Sarkar · Developer Profile</title>
+  <title>Hrithik Sarkar · Developer Portfolio</title>
   <script>
     (() => {
       let theme = 'light';
@@ -41,6 +41,7 @@
       --shadow: 0 18px 55px rgba(0, 0, 0, .22);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -56,6 +57,10 @@
     .shell { width: min(100% - 40px, 1080px); margin: 0 auto; }
     .topbar {
       min-height: 80px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--page);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -65,6 +70,7 @@
     .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
     .nav a { color: var(--muted); font-size: .9rem; font-weight: 600; text-decoration: none; }
     .nav a:hover { color: var(--accent); text-decoration: underline; }
+    .nav a[aria-current="location"] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; }
     .mark {
       display: grid;
       place-items: center;
@@ -90,6 +96,7 @@
       font-weight: 600;
     }
     svg.icon { width: 19px; height: 19px; flex: none; }
+    .theme-button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
     main { padding: 20px 0 42px; }
     .card {
       overflow: hidden;
@@ -105,6 +112,8 @@
       align-items: center;
       padding: 38px;
       border-bottom: 1px solid var(--line);
+      background: radial-gradient(ellipse at 90% 0%, var(--accent-soft), transparent 45%);
+      scroll-margin-top: 90px;
     }
     .eyebrow {
       color: var(--accent);
@@ -130,6 +139,11 @@
       background: #e9e6ff;
     }
     .art svg { display: block; width: 100%; height: 100%; }
+    .art { animation: arrive .6s ease-out both; }
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .section { padding: 32px 38px; scroll-margin-top: 18px; }
     .section + .section { border-top: 1px solid var(--line); }
     h2 { font-size: 1.6rem; margin: 0 0 13px; letter-spacing: -.035em; }
@@ -172,6 +186,10 @@
     }
     .skill-group .skills { gap: 6px; }
     .skill-group .skills li { background: var(--surface); color: var(--ink); padding: 4px 9px; font-size: .82rem; }
+    .skills-more { margin-top: 18px; }
+    .skills-more summary, .project-content summary { color: var(--accent); font-size: .9rem; }
+    .skills-more summary::after, .project-content summary::after { content: '+'; font-size: 1.1em; }
+    .skills-more[open] summary::after, .project-content details[open] summary::after { content: '−'; }
     .reveal-ready {
       opacity: 0;
       transform: translateY(16px);
@@ -213,6 +231,12 @@
     .project-content .skills { margin-bottom: 13px; gap: 5px; }
     .project-content .skills li { padding: 4px 8px; font-size: .75rem; }
     .project-content a { font-weight: 650; font-size: .9rem; }
+    .project-content details { margin: 0 0 12px; border: 0; border-radius: 0; }
+    .project-content summary { padding: 5px 0; }
+    .project-content details p { margin: 5px 0; }
+    .reveal-ready.is-visible .project-card { animation: arrive .5s ease-out both; }
+    .reveal-ready.is-visible .project-card:nth-child(2) { animation-delay: .08s; }
+    .reveal-ready.is-visible .project-card:nth-child(3) { animation-delay: .16s; }
     .timeline { display: grid; gap: 14px; border-left: 2px solid var(--line); padding-left: 22px; margin: 16px 0 0 5px; }
     .timeline-item { position: relative; }
     .timeline-item::before { content: ''; position: absolute; left: -29px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
@@ -243,6 +267,8 @@
       .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; }
       *, *::before, *::after { transition-duration: .01ms !important; }
       .reveal-ready { opacity: 1; transform: none; }
     }
@@ -253,7 +279,7 @@
     <header class="topbar">
       <div class="brand"><span class="mark" aria-hidden="true">HS</span> Developer portfolio</div>
       <nav class="nav" aria-label="Portfolio sections">
-        <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#resume">CV</a>
+        <a href="#overview" aria-current="location">Overview</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#resume">CV</a>
       </nav>
       <button class="theme-button" id="theme-toggle" type="button" aria-pressed="false">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.4A8.7 8.7 0 0 1 8.6 4 8.8 8.8 0 1 0 20 15.4Z"/></svg>
@@ -262,7 +288,7 @@
     </header>
     <main>
       <article class="card" aria-labelledby="profile-name">
-        <div class="hero">
+        <div class="hero" id="overview">
           <div>
             <div class="eyebrow">Bengaluru, India</div>
             <h1 id="profile-name">Hrithik Sarkar</h1>
@@ -292,10 +318,12 @@
             </svg>
           </div>
         </div>
-        <section class="section" aria-labelledby="skills-title">
+        <section class="section" id="skills" aria-labelledby="skills-title">
           <h2 id="skills-title">Technical skills</h2>
           <p class="section-note">Core stack</p>
           <ul class="skills featured-skills"><li>Next.js</li><li>React</li><li>Node.js</li></ul>
+          <details class="skills-more">
+            <summary>Explore all skills</summary>
           <div class="skill-groups">
             <div class="skill-group">
               <h3>Languages &amp; web</h3>
@@ -318,6 +346,7 @@
               <ul class="skills"><li>OpenAI APIs</li><li>Claude</li><li>LLM orchestration</li><li>Agentic workflows</li><li>Prompt engineering</li></ul>
             </div>
           </div>
+          </details>
         </section>
         <section class="section" id="work" aria-labelledby="work-title" data-reveal>
           <h2 id="work-title">Selected projects</h2>
@@ -330,6 +359,7 @@
                 <h3>Sayora’s Healing</h3>
                 <p>A wellness platform with service discovery, scheduling and checkout.</p>
                 <ul class="skills"><li>Next.js</li><li>TypeScript</li><li>Razorpay</li></ul>
+                <details><summary>Project details</summary><p>Includes Cal.com scheduling, a checkout flow and automated refund handling.</p></details>
                 <a href="https://www.sayorashealing.com/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
               </div>
             </article>
@@ -340,6 +370,7 @@
                 <h3>The Soul Journey</h3>
                 <p>A responsive wellness website with service pages and session enquiries.</p>
                 <ul class="skills"><li>Next.js</li><li>React</li><li>TypeScript</li></ul>
+                <details><summary>Project details</summary><p>Built with responsive layouts and dynamic routing for the platform’s service content.</p></details>
                 <a href="https://www.thesouljourney.in/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
               </div>
             </article>
@@ -350,6 +381,7 @@
                 <h3>Toddlers Town</h3>
                 <p>A mobile-first preschool portal with program information and admissions enquiries.</p>
                 <ul class="skills"><li>Next.js</li><li>React</li><li>Tailwind CSS</li></ul>
+                <details><summary>Project details</summary><p>Includes admissions forms, program pages and enquiry workflows.</p></details>
                 <a href="https://toddlers-town.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
               </div>
             </article>
@@ -398,9 +430,32 @@
     function updateThemeControl() {
       const dark = root.dataset.theme === 'dark';
       toggle.setAttribute('aria-pressed', String(dark));
-      label.textContent = dark ? 'Light mode' : 'Dark mode';
     }
     updateThemeControl();
+    const navLinks = [...document.querySelectorAll('.nav a')];
+    const navSections = navLinks.map(link => document.querySelector(link.getAttribute('href')));
+    let navFrame = 0;
+    function updateNavigation() {
+      navFrame = 0;
+      let current = 0;
+      navSections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= 120) current = index;
+      });
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        current = navLinks.length - 1;
+      }
+      navLinks.forEach((link, index) => {
+        if (index === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    function scheduleNavigationUpdate() {
+      if (!navFrame) navFrame = requestAnimationFrame(updateNavigation);
+    }
+    window.addEventListener('scroll', scheduleNavigationUpdate, { passive: true });
+    window.addEventListener('resize', scheduleNavigationUpdate);
+    document.addEventListener('toggle', scheduleNavigationUpdate, true);
+    updateNavigation();
     // Reveal lower sections as they enter the viewport. Content stays visible
     // when motion is reduced or IntersectionObserver is unavailable.
     if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
