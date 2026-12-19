@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hrithik Sarkar's full-stack developer profile and selected work.">
+  <title>Hrithik Sarkar · Developer Profile</title>
+  <script>
+    (() => {
+      let theme = 'light';
+      try {
+        const saved = localStorage.getItem('profile-theme');
+        theme = saved === 'light' || saved === 'dark' ? saved :
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch (_) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3f4f6;
+      --surface: #fff;
+      --soft: #f5f5fa;
+      --ink: #202335;
+      --muted: #606478;
+      --line: #e0e2ea;
+      --accent: #5046b9;
+      --accent-soft: #efedff;
+      --shadow: 0 18px 55px rgba(35, 39, 70, .08);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #151622;
+      --surface: #202231;
+      --soft: #292b3e;
+      --ink: #f1f0fa;
+      --muted: #b3b5ca;
+      --line: #36394e;
+      --accent: #b4aaff;
+      --accent-soft: #353152;
+      --shadow: 0 18px 55px rgba(0, 0, 0, .22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .shell { width: min(100% - 40px, 920px); margin: 0 auto; }
+    .topbar {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: .88rem; font-weight: 650; }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--ink);
+      color: var(--surface);
+      font-size: .78rem;
+      letter-spacing: -.04em;
+    }
+    .theme-button, .contact-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: .88rem;
+      font-weight: 600;
+    }
+    svg.icon { width: 19px; height: 19px; flex: none; }
+    main { padding: 20px 0 42px; }
+    .card {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 200px;
+      gap: 26px;
+      align-items: center;
+      padding: 38px;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 8px 0 2px; font-size: clamp(2.2rem, 5.8vw, 3.65rem); line-height: 1.08; letter-spacing: -.065em; }
+    .role { margin: 0; font-size: 1.25rem; font-weight: 600; }
+    .intro { color: var(--muted); max-width: 48ch; margin: 15px 0 20px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .primary {
+      background: var(--accent);
+      color: var(--surface);
+      border-color: transparent;
+    }
+    :root[data-theme="dark"] .primary { color: #1c1934; }
+    .art {
+      aspect-ratio: 1;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #e9e6ff;
+    }
+    .art svg { display: block; width: 100%; height: 100%; }
+    .section { padding: 25px 38px; }
+    .section + .section { border-top: 1px solid var(--line); }
+    h2 { font-size: 1.15rem; margin: 0 0 13px; letter-spacing: -.025em; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; list-style: none; margin: 0; padding: 0; }
+    .skills li {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 650;
+    }
+    .section-note { margin: -5px 0 14px; color: var(--muted); font-size: .9rem; }
+    details { border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
+    details + details { margin-top: 9px; }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      font-weight: 650;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .chevron { transition: transform .18s ease; }
+    details[open] .chevron { transform: rotate(180deg); }
+    .project-body { padding: 0 16px 15px; color: var(--muted); font-size: .94rem; }
+    .project-body p { margin: 0 0 7px; }
+    .footer { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 17px 38px; border-top: 1px solid var(--line); }
+    .footer a { font-weight: 600; font-size: .9rem; }
+    .status { min-height: 1.4em; margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
+    .page-note { text-align: center; color: var(--muted); font-size: .8rem; margin: 18px 0 0; }
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 28px, 920px); }
+      .topbar { min-height: 65px; }
+      main { padding-top: 8px; }
+      .hero { grid-template-columns: 1fr; padding: 24px; gap: 18px; }
+      .art { width: 92px; grid-row: 1; border-radius: 16px; }
+      .section { padding: 21px 24px; }
+      .footer { padding: 16px 24px; }
+      .card { border-radius: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="mark" aria-hidden="true">HS</span> Developer profile</div>
+      <button class="theme-button" id="theme-toggle" type="button" aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.4A8.7 8.7 0 0 1 8.6 4 8.8 8.8 0 1 0 20 15.4Z"/></svg>
+        <span id="theme-label">Dark mode</span>
+      </button>
+    </header>
+    <main>
+      <article class="card" aria-labelledby="profile-name">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">Bengaluru, India</div>
+            <h1 id="profile-name">Hrithik Sarkar</h1>
+            <p class="role">Full Stack Developer</p>
+            <p class="intro">I build responsive web products with TypeScript, React and Node.js, from frontend interfaces to backend APIs.</p>
+            <div class="actions">
+              <a class="contact-button primary" href="mailto:hrithiksarkar04@gmail.com">Email me</a>
+              <button class="contact-button" id="copy-email" type="button">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
+                Copy email
+              </button>
+            </div>
+            <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#b9b1ee" stroke-width=".8"/></pattern>
+                <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7466df"/><stop offset="1" stop-color="#4236a4"/></linearGradient>
+              </defs>
+              <path fill="url(#grid)" d="M0 0h200v200H0z"/>
+              <g transform="rotate(-14 100 100)">
+                <rect x="43" y="48" width="112" height="112" rx="24" fill="#a69bf0"/>
+                <rect x="37" y="38" width="112" height="112" rx="24" fill="url(#tile)"/>
+                <path d="M58 67v52m27-52v52M58 93h27m43-20c-5-5-20-7-26 1-8 12 6 17 15 21 11 5 14 12 8 20-6 8-22 7-30 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <section class="section" aria-labelledby="skills-title">
+          <h2 id="skills-title">Technical skills</h2>
+          <ul class="skills"><li>TypeScript</li><li>React</li><li>Node.js</li></ul>
+        </section>
+        <section class="section" aria-labelledby="work-title">
+          <h2 id="work-title">Selected work</h2>
+          <p class="section-note">Expand a project to see its details.</p>
+          <details>
+            <summary>Sayora’s Healing Platform
+              <svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="project-body"><p>A wellness booking and e-commerce platform built with Next.js and TypeScript, including scheduling and checkout.</p><a href="https://sayorashealing.com" target="_blank" rel="noopener noreferrer">Visit project ↗</a></div>
+          </details>
+          <details>
+            <summary>The Soul Journey Platform
+              <svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="project-body"><p>A responsive wellness platform using Next.js, React and TypeScript with dynamic routing.</p><a href="https://thesouljourney.in" target="_blank" rel="noopener noreferrer">Visit project ↗</a></div>
+          </details>
+        </section>
+        <footer class="footer">
+          <a href="https://github.com/Hrithik0406" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/hrithik-sarkar0403/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://hrithik-sarkar.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+        </footer>
+      </article>
+      <p class="page-note">Personal profile · Built with HTML, CSS and JavaScript</p>
+    </main>
+  </div>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const label = document.getElementById('theme-label');
+    function updateThemeControl() {
+      const dark = root.dataset.theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(dark));
+      label.textContent = dark ? 'Light mode' : 'Dark mode';
+    }
+    updateThemeControl();
+    toggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('profile-theme', root.dataset.theme); } catch (_) {}
+      updateThemeControl();
+    });
+    const email = 'hrithiksarkar04@gmail.com';
+    const status = document.getElementById('copy-status');
+    document.getElementById('copy-email').addEventListener('click', async () => {
+      try {
+        if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(email);
+        status.textContent = 'Email copied to clipboard.';
+      } catch (_) {
+        status.textContent = 'Email: ' + email + ' (select to copy).';
+      }
+    });
+  </script>
+</body>
+</html>
